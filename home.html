@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swappy — Apresentação</title>
+  <meta name="description" content="Swappy: troque, reutilize e reduza o desperdício. Quem somos, funcionalidades do app e como funciona." />
+  <style>
+    :root{
+      /* Paleta alinhada ao projeto: economia circular (verde), tecnologia (azul) e toque lilás que você já usa em materiais. */
+      --primary: #f59e0b;       /* verde/eco */
+      --primary-700:#b45309;
+      --secondary:#fbbf24;      /* azul/tech */
+      --accent:#fde047;         /* lilás/sutil */
+      --bg:#f8fafc;             /* fundo claro */
+      --text:#0f172a;           /* quase preto */
+      --muted:#64748b;          /* cinza */
+      --card:#ffffff;           /* cards */
+      --ring: rgba(245,158,11,.25);
+      --shadow: 0 10px 25px rgba(2,6,23,.08);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", 'Apple Color Emoji','Segoe UI Emoji';
+      color:var(--text); background:var(--bg); line-height:1.6;
+    }
+
+    /* ---------- NAV ---------- */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(1.3) blur(8px);
+      background:rgba(248,250,252,.7);
+      border-bottom:1px solid rgba(2,6,23,.06);
+    }
+    .wrap{max-width:1120px;margin:auto;padding:0 20px}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .logo{
+      width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;color:white;
+      background: conic-gradient(from 210deg, var(--secondary), var(--accent), var(--primary));
+      box-shadow: 0 6px 18px rgba(245,158,11,.25);
+    }
+    .brand span{letter-spacing:.3px}
+
+    .nav-links{display:flex;gap:20px;align-items:center}
+    .nav-links a{padding:8px 12px;border-radius:12px;text-decoration:none;color:var(--text);font-weight:600}
+    .nav-links a:hover{background:rgba(245,158,11,.08)}
+
+    /* Mobile menu (checkbox hack) */
+    #menu-toggle{display:none}
+    .hamb{display:none; width:40px;height:40px;border-radius:12px;border:1px solid rgba(2,6,23,.08);align-items:center;justify-content:center}
+    .hamb span{width:20px;height:2px;background:var(--text);position:relative;display:block}
+    .hamb span::before,.hamb span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--text)}
+    .hamb span::before{top:-6px}
+    .hamb span::after{top:6px}
+
+    @media (max-width: 860px){
+      .nav-links{position:fixed;inset:64px 16px auto 16px;background:var(--card);border:1px solid rgba(2,6,23,.08);border-radius:16px;box-shadow:var(--shadow);
+        padding:12px;display:none;flex-direction:column}
+      #menu-toggle:checked + label + .nav-links{display:flex}
+      .hamb{display:flex}
+    }
+
+    /* ---------- HERO ---------- */
+    .hero{
+      position:relative; overflow:hidden; isolation:isolate;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(245,158,11,.15), transparent 70%),
+        radial-gradient(1200px 520px at 110% 10%, rgba(250,204,21,.20), transparent 70%),
+        linear-gradient(180deg, #ffffff, #f1f5f9);
+    }
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;padding:64px 20px}
+    .eyebrow{display:inline-grid;grid-auto-flow:column;gap:10px;align-items:center;font-size:13px;font-weight:700;color:#92400e;
+      background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);padding:6px 10px;border-radius:999px}
+    .eyebrow .dot{width:8px;height:8px;border-radius:999px;background:var(--primary)}
+    .title{font-size: clamp(32px, 5vw, 54px);line-height:1.1;margin:14px 0 10px}
+    .subtitle{font-size: clamp(16px, 2.4vw, 20px);color:var(--muted);max-width:56ch}
+    .cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .btn{appearance:none;border:0;border-radius:14px;padding:12px 16px;font-weight:800;letter-spacing:.2px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+    .btn.primary{background:linear-gradient(90deg, var(--primary), var(--secondary)); color:white; box-shadow:0 10px 24px rgba(245,158,11,.25)}
+    .btn.ghost{background:white;border:1px solid rgba(2,6,23,.08);color:var(--text)}
+
+    .mockup{position:relative;min-height:320px}
+    .phone{
+      width:min(360px, 86%);height:620px;border-radius:36px;background:linear-gradient(180deg,#0b1324,#0f172a);
+      border:10px solid #0f172a; box-shadow:0 25px 60px rgba(2,6,23,.25); margin: 0 auto; position:relative; overflow:hidden;
+    }
+    .status{height:24px;background:linear-gradient(90deg, rgba(255,255,255,.09), rgba(255,255,255,.02));}
+    .screen{
+      padding:16px;display:grid;gap:12px;color:#e2e8f0
+    }
+    .chip{display:inline-grid;grid-auto-flow:column;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;font-size:12px;
+      background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.25)}
+    .card{background:rgba(248,250,252,.04);border:1px solid rgba(148,163,184,.18);border-radius:16px;padding:12px}
+    .progress{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+    .progress span{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--primary),var(--secondary))}
+
+    /* ---------- SECTIONS ---------- */
+    section{padding:76px 0}
+    h2{font-size: clamp(24px, 3.3vw, 34px);margin:0 0 10px}
+    .sub{color:var(--muted);margin:0 0 24px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width: 980px){.hero .wrap{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}}
+    @media (max-width: 640px){.grid-3{grid-template-columns:1fr}}
+
+    .feature{background:var(--card);border:1px solid rgba(2,6,23,.06);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .feat-head{display:flex;align-items:center;gap:12px}
+    .icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg, rgba(245,158,11,.15), rgba(245,158,11,.15)); border:1px solid rgba(2,6,23,.06)}
+    .feature p{color:var(--muted);margin:8px 0 0}
+
+    /* Quem somos  */
+    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    @media (max-width: 980px){.about{grid-template-columns:1fr}}
+    .about-card{background:var(--card);border:1px solid rgba(2,6,23,.06);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+    .stamp{font-weight:800;color:#92400e}
+
+    /* Como funciona - steps */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    @media (max-width: 980px){.steps{grid-template-columns:1fr 1fr}}
+    @media (max-width: 520px){.steps{grid-template-columns:1fr}}
+    .step{background:var(--card);border:1px solid rgba(2,6,23,.06);border-radius:16px;padding:18px;box-shadow:var(--shadow);position:relative}
+    .step::after{content:"";position:absolute;right:16px;top:16px;width:28px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--secondary),var(--accent))}
+    .step strong{display:block;font-size:18px;margin-bottom:6px}
+    .step p{color:var(--muted);margin:0}
+
+    /* ODS / Benefícios */
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media (max-width: 980px){.benefits{grid-template-columns:1fr 1fr}}
+    @media (max-width: 520px){.benefits{grid-template-columns:1fr}}
+    .benefit{background:linear-gradient(180deg,#ffffff, #f8fafc);border:1px solid rgba(2,6,23,.06);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#92400e;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.25)}
+
+    /* FAQ (CSS only) */
+    .faq{display:grid;gap:10px}
+    details{background:var(--card);border:1px solid rgba(2,6,23,.06);border-radius:14px;box-shadow:var(--shadow)}
+    summary{cursor:pointer;padding:16px 18px;font-weight:700;list-style:none;display:flex;align-items:center;gap:10px}
+    summary::-webkit-details-marker{display:none}
+    details[open] summary{border-bottom:1px solid rgba(2,6,23,.06)}
+    details div{padding:16px 18px;color:var(--muted)}
+
+    /* CTA */
+    .cta-band{background:linear-gradient(90deg, rgba(245,158,11,.1), rgba(245,158,11,.1)); border:1px solid rgba(2,6,23,.06);border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+    @media (max-width:700px){.cta-band{grid-template-columns:1fr}}
+
+    /* Footer */
+    footer{padding:34px 0 60px;color:var(--muted)}
+    .foot{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+    @media (max-width: 860px){.foot{grid-template-columns:1fr}}
+    .mini{display:flex;gap:10px;flex-wrap:wrap}
+    .mini a{color:var(--muted);text-decoration:none;border:1px solid rgba(2,6,23,.08);padding:6px 10px;border-radius:999px}
+
+    /* Focus visibility */
+    a:focus, button:focus, summary:focus{outline:3px solid var(--ring);outline-offset:2px;border-radius:12px}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">S</div>
+        <span>Swappy</span>
+      </div>
+
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="hamb" aria-label="Abrir menu"><span></span></label>
+
+      <div class="nav-links">
+        <a href="#quem-somos">Quem somos</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#beneficios">ODS & benefícios</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="inicio" role="banner">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Economia circular na prática</span>
+        <h1 class="title">Troque produtos, reduza custos e o impacto ambiental — com o Swappy</h1>
+        <p class="subtitle">Um app pensado para escolas, comunidades e pessoas que querem dar uma segunda vida aos objetos. Transparente, simples e 100% focado em reaproveitamento.</p>
+        <div class="cta">
+          <a class="btn primary" href="#funcionalidades">Ver como funciona</a>
+          <a class="btn ghost" href="#quem-somos">Conheça a equipe</a>
+        </div>
+      </div>
+
+      <div class="mockup" aria-hidden="true">
+        <div class="phone">
+          <div class="status"></div>
+          <div class="screen">
+            <span class="chip">Seu perfil está 68% completo</span>
+            <div class="card">
+              <strong>Match de Troca</strong>
+              <p style="margin:6px 0 10px;color:#facc15">Você tem 3 novas combinações</p>
+              <div class="progress"><span></span></div>
+            </div>
+            <div class="card">
+              <strong>Impacto Ambiental</strong>
+              <p style="margin:6px 0 10px;color:#fde68a">Você já evitou 2,3 kg de resíduos</p>
+              <div class="progress"><span style="width:52%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- QUEM SOMOS -->
+  <section id="quem-somos">
+    <div class="wrap about">
+      <div class="about-card">
+        <h2>Quem somos</h2>
+        <p class="sub">Somos um time da Etec Horácio Augusto da Silveira comprometido em conectar pessoas para reaproveitar recursos. Unimos tecnologia, sustentabilidade e comunidade para diminuir o desperdício e facilitar trocas justas.</p>
+        <p>Acreditamos que cada produto guardado sem uso é uma oportunidade de gerar valor social e ambiental. O Swappy nasceu como TCC e hoje evolui como plataforma aberta para escolas e bairros que desejam praticar a economia circular.</p>
+        <p class="stamp">Missão: facilitar trocas responsáveis e mensurar impacto positivo.</p>
+      </div>
+      <div class="about-card">
+        <h3 style="margin:0 0 8px">Destaques do projeto</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--muted)">
+          <li>Transparência nas trocas com critérios claros.</li>
+          <li>Foco em reuso, doação e logística consciente.</li>
+          <li>Indicadores de impacto (CO₂ evitado e resíduos poupados).</li>
+          <li>Alinhado aos ODS: 11 (Cidades Sustentáveis), 12 (Consumo Responsável) e 13 (Ação Climática).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES -->
+  <section id="funcionalidades">
+    <div class="wrap">
+      <h2>Funcionalidades do app</h2>
+      <p class="sub">Pensado para ser simples para quem troca e robusto para quem gerencia.</p>
+
+      <div class="grid-3">
+        <article class="feature">
+          <div class="feat-head">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 12a10 10 0 1 1 3.1 7.2" stroke="#f59e0b" stroke-width="2"/>
+                <path d="M2 12h5" stroke="#fbbf24" stroke-width="2"/>
+              </svg>
+            </div>
+            <strong>Match inteligente de trocas</strong>
+          </div>
+          <p>Conectamos o que você tem com o que alguém precisa, priorizando proximidade e estado do produto.</p>
+        </article>
+        <article class="feature">
+          <div class="feat-head">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="9" stroke="#fbbf24" stroke-width="2"/>
+                <path d="M12 7v5l3 3" stroke="#fde047" stroke-width="2"/>
+              </svg>
+            </div>
+            <strong>Indicadores de impacto</strong>
+          </div>
+          <p>Acompanhe resíduos evitados, CO₂ poupado e horas de uso estendidas.</p>
+        </article>
+        <article class="feature">
+          <div class="feat-head">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 7h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" stroke="#f59e0b" stroke-width="2"/>
+                <path d="M9 7V5a3 3 0 1 1 6 0v2" stroke="#fbbf24" stroke-width="2"/>
+              </svg>
+            </div>
+            <strong>Camadas de segurança</strong>
+          </div>
+          <p>Verificações básicas de perfil, avaliações por troca e sinalização de risco.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <h2>Como funciona</h2>
+      <p class="sub">Quatro passos para colocar a economia circular em prática.</p>
+      <div class="steps">
+        <div class="step"><strong>1) Cadastre</strong><p>Crie seu perfil e liste os itens que quer trocar ou doar.</p></div>
+        <div class="step"><strong>2) Encontre</strong><p>O Swappy sugere combinações próximas e compatíveis.</p></div>
+        <div class="step"><strong>3) Combine</strong><p>Converse pelo chat e alinhe local, data e condições.</p></div>
+        <div class="step"><strong>4) Troque</strong><p>Finalize a troca e registre o impacto gerado. Simples assim.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS / ODS -->
+  <section id="beneficios">
+    <div class="wrap">
+      <h2>ODS & Benefícios</h2>
+      <p class="sub">Conectado aos Objetivos de Desenvolvimento Sustentável.</p>
+      <div class="benefits">
+        <div class="benefit">
+          <span class="badge">ODS 12</span>
+          <h3>Consumo e produção responsáveis</h3>
+          <p class="sub">Reduzimos o descarte e aumentamos o ciclo de vida dos produtos.</p>
+        </div>
+        <div class="benefit">
+          <span class="badge">ODS 11</span>
+          <h3>Cidades e comunidades sustentáveis</h3>
+          <p class="sub">Estimula trocas locais e fortalece vínculos comunitários.</p>
+        </div>
+        <div class="benefit">
+          <span class="badge">ODS 13</span>
+          <h3>Ação contra a mudança global do clima</h3>
+          <p class="sub">Menos produção nova, menos CO₂ emitido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2>Perguntas frequentes</h2>
+      <p class="sub">Sem mistério — tudo o que você precisa saber para começar.</p>
+      <div class="faq">
+        <details>
+          <summary>Preciso pagar para usar?</summary>
+          <div>Não. O uso é gratuito para trocas e doações. Podem existir funcionalidades premium em versões futuras para gestão de comunidades.</div>
+        </details>
+        <details>
+          <summary>Como vocês garantem a segurança?</summary>
+          <div>Perfil com verificação básica, reputação por troca e mediação quando necessário em ambientes parceiros (escolas, centros comunitários).</div>
+        </details>
+        <details>
+          <summary>Posso doar em vez de trocar?</summary>
+          <div>Sim. Há a opção de doar itens diretamente para pessoas ou instituições cadastradas.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h3 style="margin:0">Quer pilotar o Swappy na sua escola ou bairro?</h3>
+          <p class="sub" style="margin:6px 0 0">Entre em contato e te ajudamos a iniciar um mutirão de trocas.</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#inicio">Começar agora</a>
+          <a class="btn ghost" href="mailto:contato@oljcorretora.com.br">contato@oljcorretora.com.br</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <div class="logo" aria-hidden="true">S</div>
+          <span>Swappy</span>
+        </div>
+        <small>© <span id="year"></span> Swappy — Economia circular e trocas inteligentes.</small>
+      </div>
+      <div class="mini">
+        <a href="#quem-somos">Quem somos</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#beneficios">ODS</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <script>
+      // Apenas para atualizar o ano, não é necessário para a apresentação se preferir remover.
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
